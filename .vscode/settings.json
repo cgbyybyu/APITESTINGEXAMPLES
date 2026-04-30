@@ -1,0 +1,7 @@
+{
+	"karateRunner.karateRunner.default": "Karate Cli: Command Line Args",
+	"java.jdt.ls.java.home": "C:\\Program Files\\Java\\jdk-17",
+	"maven.terminal.useJavaHome": true,
+	"karateRunner.karateCli.overrideKarateRunner": true,
+	"karateRunner.karateRunner.promptToSpecify": false
+  }
