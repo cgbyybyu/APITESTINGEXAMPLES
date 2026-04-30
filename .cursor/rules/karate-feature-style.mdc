@@ -1,0 +1,73 @@
+---
+description: Generate and edit Karate .feature files (banner layout, tags, helpers, HTTP patterns)
+globs: "**/*.feature"
+alwaysApply: false
+---
+
+# Karate feature files (project conventions)
+
+When **creating or rewriting** a `.feature` file, follow this repo’s layout, **`gherkin-lint`**, and **`styleguide.md`**. The Karate classpath root is **`poc/`** (`classpath:poc/...`).
+
+## Layout and separators
+
+- Start with a **tag line** (if any), then `Feature:` with a clear title.
+- Use **banner comments** between sections (100 dashes):
+
+```gherkin
+#---------------------------------------------------------------------------------------------------
+@domain @smoke
+Feature: Short human-readable title
+#---------------------------------------------------------------------------------------------------
+
+#---------------------------------------------------------------------------------------------------
+@positive
+Scenario: PROJ-12345 - TC-678901 First scenario title
+#---------------------------------------------------------------------------------------------------
+  * def example = 1
+  Given url baseUrl
+  When method get
+  Then status 200
+```
+
+- **One trailing newline** at EOF; **no trailing spaces**; **spaces for indent** (2 spaces per level for Gherkin keywords; Karate `*` steps per `.gherkin-lintrc`).
+
+## Naming
+
+- **File:** `verbNoun.feature` or `verbNounHelper.feature` for helpers; **camelCase** file name (`gherkin-lint` `file-name`).
+- **Scenario:** Include tracking IDs when applicable: `JIRA-KEY - TC-XXXXXX Description` or `CXXXXXXXX - Description`, same line as `Scenario:`.
+
+## Tags
+
+- Prefer **domain** and **type** tags (`@positive`, `@negative`, `@smoke`, `@regression`, `@ignore` for helpers not run in the main suite).
+- Put tags on the **line above** `Feature:` or `Scenario:`; avoid duplicate/empty tag lines.
+
+## HTTP flow (Karate)
+
+- Order: resolve **url** → **headers/cookies/request** → **`When method`** → **`Then status`** → **`And match` / assertions**.
+- Prefer **`url baseUrl`** or `url baseUrl + '/path'` from `karate-config.js` (`baseUrl`, `config.*`).
+- Reuse **`And`** for additional assertions (`use-and` in gherkin-lint).
+
+## Helpers
+
+- Call helpers with **`classpath:`** under the project root package:
+
+```gherkin
+* def result = call read('classpath:poc/path/to/helper.feature')
+* def result = call read('classpath:poc/path/to/helper.feature') { key: 'value' }
+* def cached = callonce read('classpath:poc/path/to/helper.feature')
+```
+
+## Assertions
+
+- **`And match response == ...`** for full body; **`And match response contains { ... }`** for partial; **`#string`**, **`#number`**, **`'#regex ...'`** for placeholders.
+- Add **short comments** above non-obvious blocks.
+
+## Scenario Outline
+
+- Use **`Scenario Outline` + `Examples:`** for table-driven cases; keep column headers aligned.
+
+## Checklist before finishing
+
+- [ ] `npm run lint` (gherkin-lint) would pass for this file
+- [ ] Scenarios are **independent** where possible
+- [ ] No bare secrets; use **config** / env from `karate-config.js`

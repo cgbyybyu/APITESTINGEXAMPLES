@@ -1,0 +1,12 @@
+{
+  "extends": "airbnb-base",
+  "globals": {
+    "karate": "readonly",
+    "java": "readonly",
+    "Java": "readonly"
+  },
+  "rules": {
+    "key-spacing": ["error", { "align": "value" }],
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^fn$" }]
+  }
+}
